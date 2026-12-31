@@ -43,7 +43,6 @@ One entry per day: saving to an existing date overwrites it (`put`).
 The full type definitions are in [`src/types.ts`](src/types.ts).
 
 ### Data layer API (`src/data/db.ts`)
-
 - `read(day)`: returns the entry for a date, or `undefined`
 - `write(day, entry)`: creates or overwrites the entry for a date
 - `readAll()`: returns all entries as `{ [day]: JournalEntry }`
