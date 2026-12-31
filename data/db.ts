@@ -1,5 +1,7 @@
 import type { JournalEntry } from '../types';
 
+// dbPromise is a singleton promise. So on each read/write operation, we don't open a new connection to the database. 
+// Instead, we reuse the existing connection.
 let dbPromise: Promise<IDBDatabase> | undefined;
 
 export function openDatabaseConnection(): Promise<IDBDatabase> {
@@ -16,7 +18,7 @@ export function openDatabaseConnection(): Promise<IDBDatabase> {
 
       request.onsuccess = () => resolve(request.result);
       request.onerror = () => {
-        dbPromise = undefined;   // allow a retry after a failure
+        dbPromise = undefined;   
         reject(request.error);
       };
     });
