@@ -1,32 +1,51 @@
-# React + TypeScript + Vite
+# work-journal
+A lightweight journaling app for tracking daily wins and shipped work.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Goal
+Build a simple, fast, browser-only app to log daily wins and shipped work. 
+Currently, all data will be stored in browser storage, with backend sync planned for a future version.
 
-Currently, two official plugins are available:
+## What to Track
+Each daily entry ([Date]) captures five sections:
+1. Feature Header & Direct Link
+	• [Tasks / Tests / Bugs] – Description of the work done.
+2. Reusable Code Added
+	• Components, helpers, or custom hooks created.
+3. Production Bugs Resolved
+	• Fixes shipped to production and their impact.
+4. Highlight of the Day
+	• Key win, breakthrough, or takeaway from the day.
+5. Review
+	• Quick end-of-day reflection, blockers, or follow-ups.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Data Storage
+Entries are stored in the browser using IndexedDB (no backend yet).
+- **Database:** `work-journal-db` (version 1)
+- **Object store:** `entries`
+- **Key:** local date as `YYYY-MM-DD` (for example `2026-12-31`)
+- **Value:** one `JournalEntry` object per day
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+One entry per day: saving to an existing date overwrites it (`put`).
 
 ```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+"2026-12-31": {
+  "features": [
+    { "title": "Offline data layer", "link": "https://...",
+      "items": [{ "type": "task", "description": "Built write/read" }] }
+  ],
+  "reusableCode": [{ "kind": "helper", "name": "openDatabaseConnection" }],
+  "productionBugs": [],
+  "highlight": "...",
+  "review": "..."
 }
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The full type definitions are in [`src/types.ts`](src/types.ts).
+
+### Data layer API (`src/data/db.ts`)
+
+- `read(day)`: returns the entry for a date, or `undefined`
+- `write(day, entry)`: creates or overwrites the entry for a date
+- `readAll()`: returns all entries as `{ [day]: JournalEntry }`
+
+
