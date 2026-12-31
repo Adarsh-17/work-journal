@@ -1,3 +1,5 @@
+import type { JournalEntry } from '../types';
+
 let dbPromise: Promise<IDBDatabase> | undefined;
 
 export function openDatabaseConnection(): Promise<IDBDatabase> {
@@ -22,7 +24,6 @@ export function openDatabaseConnection(): Promise<IDBDatabase> {
   return dbPromise;
 }
 
-type JournalEntry = any;
 export async function write(day: string, data: JournalEntry): Promise<void> {
   const db = await openDatabaseConnection();          
   const tx = db.transaction('entries', 'readwrite');  
